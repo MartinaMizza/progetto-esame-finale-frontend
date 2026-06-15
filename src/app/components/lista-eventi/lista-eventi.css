@@ -1,0 +1,357 @@
+/* ===============================
+   CONTENITORE PRINCIPALE
+   =============================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #333;
+}
+
+/* ===============================
+   INTESTAZIONE PAGINA
+   =============================== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-title {
+  margin: 0;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 2rem;
+}
+
+/* ===============================
+   FORM DI INSERIMENTO / MODIFICA
+   =============================== */
+.form-card {
+  border: 2px solid #007bff; /* Bordo blu per evidenziarlo */
+  margin-bottom: 30px;
+}
+
+.form-title {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+/* Usiamo CSS Grid: divide il form in 3 colonne perfette automaticamente! */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Questa classe fa occupare al campo "Luogo" due colonne invece di una */
+.form-group-large {
+  grid-column: span 2;
+}
+
+/* I pulsanti del form occupano tutta la larghezza in basso */
+.form-actions {
+  grid-column: 1 / -1; 
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Stili degli input testuali */
+.form-label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #495057;
+  font-size: 0.95rem;
+}
+
+.form-control {
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+/* ===============================
+   BARRA DEI FILTRI DI RICERCA
+   =============================== */
+.filters-bar {
+  background-color: #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-end; /* Allinea il bottone in basso con gli input */
+}
+
+.filter-group {
+  flex: 1; /* Fa allargare i campi di testo per riempire lo spazio */
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-actions {
+  display: flex;
+}
+
+/* ===============================
+   MESSAGGI DI STATO (Caricamento, Errori)
+   =============================== */
+.alert {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.alert-info {
+  color: #055160;
+  background-color: #cff4fc;
+  border: 1px solid #b6effb;
+}
+
+.alert-error {
+  color: #842029;
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+}
+
+/* ===============================
+   GRIGLIA DELLE CARD (LEZIONI)
+   =============================== */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.card {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #f8f9fa;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #212529;
+}
+
+.badge {
+  background-color: #e9ecef;
+  color: #495057;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.card-text {
+  margin: 0 0 8px 0;
+  color: #555;
+}
+
+/* Barra di progresso posti */
+.progress-wrapper {
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #198754;
+  transition: width 0.4s ease;
+}
+
+.progress-fill.is-full {
+  background-color: #dc3545; /* Diventa rossa se piena */
+}
+
+/* Pulsanti in fondo alla card */
+.card-actions {
+  margin-top: auto; /* Spinge i pulsanti verso il basso */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.action-main {
+  width: 100%;
+}
+
+.action-group {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.action-half {
+  flex: 1; /* Fa dividere lo spazio a metà tra Modifica e Elimina */
+}
+
+/* ===============================
+   BOTTONI GENERALI
+   =============================== */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary { background-color: #0d6efd; color: white; }
+.btn-primary:hover:not(:disabled) { background-color: #0b5ed7; }
+
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-secondary:hover:not(:disabled) { background-color: #5c636a; }
+
+.btn-danger { background-color: #dc3545; color: white; }
+.btn-danger:hover:not(:disabled) { background-color: #bb2d3b; }
+
+/* ===============================
+   BARRA DI PAGINAZIONE
+   =============================== */
+.pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  border-radius: 10px;
+  padding: 15px 30px;
+  margin-top: 40px; 
+  margin-bottom: 20px;
+}
+
+.pagination-text {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ===============================
+   MEDIA QUERIES PER IL RESPONSIVE
+   =============================== */
+
+/* Quando lo schermo è piccolo (smartphone) */
+@media (max-width: 600px) {
+  .pagination-bar {
+    flex-direction: column; /* Mette i bottoni uno sopra l'altro */
+    gap: 15px;              /* Spazio tra i bottoni impilati */
+    padding: 15px;          /* Meno padding per risparmiare spazio */
+  }
+
+  .grid-cards {
+    grid-template-columns: 1fr; /* Una sola card per riga su cellulare */
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr; /* Form tutto in colonna su cellulare */
+  }
+
+  .form-group-large {
+    grid-column: span 1; /* Il campo luogo torna a occupare una colonna sola */
+  }
+}
+
+/* Quando lo schermo è medio (tablet) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .grid-cards {
+    grid-template-columns: repeat(2, 1fr); /* Due card per riga su tablet */
+  }
+}
+
+/* ===============================
+   BARRA DEI FILTRI (AGGIONATA)
+   =============================== */
+.filters-bar {
+  background-color: #f8f9fa;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+/* Questa parte rende i filtri responsivi */
+@media (max-width: 600px) {
+  .filters-bar {
+    flex-direction: column; /* Mette tutto in colonna */
+    align-items: stretch;   /* Fa allargare i campi a tutta larghezza */
+  }
+  
+  .filter-actions {
+    margin-top: 10px; /* Un po' di spazio tra il menu e il bottone */
+  }
+  
+  .btn {
+    width: 100%; /* Il bottone Cerca prende tutta la larghezza */
+  }
+
+  .page-header {
+    flex-direction: column; /* Mette titolo e bottone in colonna */
+    align-items: flex-start; /* Allinea tutto a sinistra */
+    gap: 15px; /* Spazio tra titolo e bottone */
+  }
+}

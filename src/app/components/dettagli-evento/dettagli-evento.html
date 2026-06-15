@@ -1,0 +1,33 @@
+<div class="container">
+  <a routerLink="/lista-eventi" class="btn-secondary">&larr; Torna al Calendario</a>
+
+  @if (isLoading()) {
+    <div class="alert alert-info">Caricamento dettagli...</div>
+  } @else if (evento(); as ev) {
+    <div class="card-detail">
+      
+      <div class="detail-header">
+        <h1 class="detail-title">{{ ev.titolo }}</h1>
+        <span class="badge-lg">{{ ev.categoria | titlecase }}</span>
+      </div>
+      
+      <div class="info-grid">
+        <div><strong>📖 Descrizione:</strong> {{ ev.descrizione }}</div>
+        <div><strong>📍 Luogo:</strong> {{ ev.luogo }}</div>
+        <div><strong>📅 Data/Ora:</strong> {{ ev.dataOra }}</div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Disponibilità:</strong> {{ ev.iscrittiAttuali }} iscritti su {{ ev.capacitaMassima }} posti totali.
+      </div>
+
+      <button
+        class="btn-primary"
+        [disabled]="ev.iscrittiAttuali >= ev.capacitaMassima"
+        (click)="prenota()">
+        {{ ev.iscrittiAttuali >= ev.capacitaMassima ? 'Posti Esauriti' : 'Prenota il tuo posto Ora!' }}
+      </button>
+      
+    </div>
+  }
+</div>

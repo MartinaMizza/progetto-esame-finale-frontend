@@ -1,0 +1,18 @@
+.footer {
+  background-color: #4d0085; /* Verde scuro */
+  color: #ffffff;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  margin-top: 4rem;
+  border-top: 4px solid #4d0085;
+}
+
+.footer-content p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content strong {
+  color: white;
+}
